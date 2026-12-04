@@ -73,6 +73,30 @@ footer{font-size:13px;color:var(--mut);padding:10px 4px}
 .minuta-ref .minuta-link:focus-visible{outline:3px solid var(--pri2);outline-offset:3px}
 @media(max-width:600px){.minuta-ref{padding:17px 18px;gap:12px}.minuta-ref .minuta-link{width:100%}}
 @media print{.minuta-ref .minuta-link{color:var(--pri);background:#fff;border:1px solid var(--pri)}}
+
+/* Resumo executivo: estilos restritos ao novo capítulo */
+nav a.gac-nav{padding-left:19px;border-left:2px solid #93b9ad;margin:2px 0 4px 8px;color:#fff}
+#resumo-executivo .gac-kicker{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--pri2);font-weight:700;margin-bottom:6px}
+#resumo-executivo .gac-subtitle{font-size:14px;color:var(--mut);margin:-3px 0 15px}
+#resumo-executivo .gac-actions{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 0}
+#resumo-executivo .gac-actions button{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 14px;border:1px solid var(--pri);border-radius:7px;background:var(--pri);color:white;font:inherit;font-size:14px;font-weight:650;cursor:pointer;min-height:44px}
+#resumo-executivo .gac-actions button+button{color:var(--pri);background:#fff}
+#resumo-executivo .gac-actions button:hover{background:var(--pri2);color:white}
+#resumo-executivo .gac-actions button:focus-visible{outline:3px solid var(--pri2);outline-offset:3px}
+#resumo-executivo .gac-copy-status{font-size:13px;color:var(--pri2);margin:6px 0;min-height:1.3em}
+#resumo-executivo .gac-list{list-style:none;margin:0;padding:0}
+#resumo-executivo .gac-item{display:grid;grid-template-columns:32px minmax(0,1fr);gap:13px;align-items:start;padding:15px 0;border-bottom:1px solid var(--line)}
+#resumo-executivo .gac-num{display:grid;place-items:center;width:32px;height:32px;border-radius:7px;color:var(--pri);background:var(--soft);font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+#resumo-executivo .gac-item h3{font-size:16px;margin:1px 0 5px}
+#resumo-executivo .gac-item p{margin:0;font-size:15px;line-height:1.65}
+#resumo-executivo .gac-quant{margin-top:24px}
+#resumo-executivo .gac-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+#resumo-executivo .gac-metric{display:flex;flex-direction:column;justify-content:center;min-width:0;background:var(--soft);border:1px solid var(--line);border-radius:9px;padding:14px;text-align:center}
+#resumo-executivo .gac-metric span,#resumo-executivo .gac-metric small{font-size:12px;color:var(--mut);line-height:1.4}
+#resumo-executivo .gac-metric b{font-size:clamp(24px,4vw,32px);color:var(--pri);line-height:1.3;font-variant-numeric:tabular-nums;margin:4px 0}
+#resumo-executivo .gac-attribution{font-size:13px;color:var(--mut);margin-bottom:0}
+@media(max-width:600px){#resumo-executivo .gac-item{gap:10px;grid-template-columns:28px minmax(0,1fr)}#resumo-executivo .gac-num{width:28px;height:28px}#resumo-executivo .gac-actions button{flex:1 1 100%}#resumo-executivo .gac-metrics{gap:6px}#resumo-executivo .gac-metric{padding:9px 5px}#resumo-executivo .gac-metric span,#resumo-executivo .gac-metric small{font-size:11px}}
+@media print{#resumo-executivo .gac-actions,#resumo-executivo .gac-copy-status{display:none}#resumo-executivo .gac-item,#resumo-executivo .gac-quant{break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -80,6 +104,7 @@ footer{font-size:13px;color:var(--mut);padding:10px 4px}
 <nav aria-label="Seções">
 <div class="brand">CONAMA 420 · 152ª RO</div>
 <a href="#resumo">1. Em resumo</a>
+<a class="gac-nav" href="#resumo-executivo">1.1. O que muda no GAC?</a>
 <a href="#trajetoria">2. Trajetória</a>
 <a href="#pareceres">3. Os cinco pareceres</a>
 <a href="#votacoes">4. Votações no Plenário</a>
@@ -130,6 +155,44 @@ footer{font-size:13px;color:var(--mut);padding:10px 4px}
 <li><b>Ajustes conceituais</b>: definições de VRQ, VP e VI, função do solo no armazenamento de carbono e contaminação restrita à água subterrânea.</li>
 </ol>
 <p class="note">A redação definitiva depende da publicação oficial. Esta página reconstrói as deliberações a partir da gravação e dos pareceres, e usa a numeração da minuta, que pode mudar no texto final.</p>
+</section>
+
+<section id="resumo-executivo" aria-labelledby="gac-resumo-titulo">
+<div class="gac-kicker">Resumo executivo · consulta rápida</div>
+<h2 id="gac-resumo-titulo">1.1. O que muda no GAC com a revisão da CONAMA 420?</h2>
+<p class="gac-subtitle">Comparação com a Resolução CONAMA 420/2009</p>
+<p class="lead" id="gac-resumo-intro">A revisão não se limita à atualização dos valores orientadores, mas modifica a própria estrutura do gerenciamento de áreas contaminadas (GAC) no Brasil. Entre as principais alterações, destacam-se:</p>
+<div class="gac-actions">
+<button type="button" id="gac-copy"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg> Copiar resumo completo</button>
+<button type="button" id="gac-share"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-2 2M14 11a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l2-2"/></svg> Compartilhar este capítulo</button>
+</div>
+<p id="gac-copy-status" class="gac-copy-status" role="status" aria-live="polite"></p>
+<ol class="gac-list" id="gac-resumo-itens">
+<li class="gac-item"><span class="gac-num" aria-hidden="true">01</span><div><h3>Estrutura do GAC e classificação das áreas</h3><p>reorganização e detalhamento das fases, etapas, classificações, siglas e critérios de enquadramento, aproximando o modelo federal daquele adotado em São Paulo. A identificação de fase livre deixa de determinar, por si só, a classificação como área contaminada sob intervenção. Com a revisão, a presença de fase livre ou residual caracteriza a Área Contaminada sob Investigação (ACI). A necessidade de intervenção será definida a partir da investigação detalhada e da avaliação de risco, sem prejuízo das ações imediatas de controle em situações de perigo.</p></div></li>
+<li class="gac-item"><span class="gac-num" aria-hidden="true">02</span><div><h3>Áreas contaminadas críticas e órfãs</h3><p>formalização de duas subclassificações complementares. A Área Contaminada Crítica (ACC) demanda tratamento administrativo específico em razão de sua complexidade, inclusive no que se refere à comunicação. A Área Contaminada Órfã (ACO) é aquela cujo responsável legal não seja identificável.</p></div></li>
+<li class="gac-item"><span class="gac-num" aria-hidden="true">03</span><div><h3>Investigação ambiental, modelo conceitual e plano de intervenção</h3><p>detalhamento dos requisitos técnicos, com destaque para a caracterização tridimensional do meio físico e da contaminação, a quantificação da massa de contaminantes, a avaliação da dinâmica das plumas e a identificação das incertezas. O plano de intervenção passa a contar com requisitos mais específicos para a análise de alternativas e o dimensionamento dos sistemas de remediação, quando propostos.</p></div></li>
+<li class="gac-item"><span class="gac-num" aria-hidden="true">04</span><div><h3>Valores orientadores e SQIs</h3><p>atualização dos valores existentes e ampliação da lista de substâncias químicas de interesse (SQIs), com a inclusão de PFAS, frações de TPH, cromo hexavalente, metilmercúrio (apenas para investigação ecológica), dioxinas, furanos, PCBs indicadores e novos agrotóxicos. A revisão prevê também a criação de uma comissão permanente para a atualização dos valores orientadores e estabelece condições para a definição de valores próprios pelos órgãos ambientais competentes, mediante justificativa técnica.</p></div></li>
+<li class="gac-item"><span class="gac-num" aria-hidden="true">05</span><div><h3>Avaliação de risco ecológico (ARE)</h3><p>introdução dos valores de investigação ecológica (VIeco) como um dos critérios de classificação de áreas contaminadas e definição das situações em que a ARE é obrigatória. A obrigatoriedade abrange, nas condições estabelecidas na resolução, APPs rurais, unidades de conservação de proteção integral, reservas particulares do patrimônio natural e territórios indígenas, quilombolas e de comunidades tradicionais.</p></div></li>
+<li class="gac-item"><span class="gac-num" aria-hidden="true">06</span><div><h3>Avaliação de risco à saúde humana (ARSH)</h3><p>explicitação de uma abordagem que permite refinar os estudos em etapas sucessivas de complexidade crescente, com a identificação das hipóteses e incertezas. A revisão estabelece critérios para a avaliação do risco cumulativo de múltiplas SQIs e determina a adoção dos valores de investigação (VI) para água subterrânea como concentrações máximas aceitáveis (CMAs) para a via de ingestão, procedimento já adotado em São Paulo.</p></div></li>
+<li class="gac-item"><span class="gac-num" aria-hidden="true">07</span><div><h3>Abrangência do gerenciamento</h3><p>previsão expressa da avaliação de águas superficiais e sedimentos como bens a proteger, quando atingidos ou potencialmente atingidos pela contaminação, além da definição de procedimentos específicos para eventos de grandes proporções.</p></div></li>
+<li class="gac-item"><span class="gac-num" aria-hidden="true">08</span><div><h3>Monitoramento para reabilitação</h3><p>previsão de análise estatística das tendências de concentração, considerando a influência dos ciclos hidrológicos e hidrogeológicos na definição do período de monitoramento.</p></div></li>
+<li class="gac-item"><span class="gac-num" aria-hidden="true">09</span><div><h3>Comunicação de risco</h3><p>detalhamento dos procedimentos de comunicação ao longo do gerenciamento e obrigatoriedade de elaboração e execução de planos de comunicação de risco em áreas contaminadas críticas, eventos de grande proporção e situações de crise.</p></div></li>
+<li class="gac-item"><span class="gac-num" aria-hidden="true">10</span><div><h3>Laboratórios e amostragem</h3><p>ampliação das exigências de acreditação para incluir, após dois anos da publicação da resolução, a amostragem de água subterrânea em poços de monitoramento pelo método de purga por baixa vazão, de água superficial, de água para consumo humano e de água bruta em poços tubulares de abastecimento.</p></div></li>
+<li class="gac-item"><span class="gac-num" aria-hidden="true">11</span><div><h3>Governança e transparência</h3><p>instituição do Sistema Nacional de Informações sobre Gestão de Áreas Contaminadas (SINGAC), com acesso público às informações, observadas as restrições legais, e registro do histórico das classificações e das principais medidas de gerenciamento.</p></div></li>
+<li class="gac-item"><span class="gac-num" aria-hidden="true">12</span><div><h3>Atividades potencialmente geradoras de áreas contaminadas</h3><p>estabelecimento de uma lista nacional baseada na Classificação Nacional de Atividades Econômicas (CNAE), utilizada para a classificação das áreas e a priorização das avaliações preliminares. A lista não contempla expressamente algumas atividades associadas às novas SQIs, como as atividades agropecuárias relacionadas ao uso de agrotóxicos, embora os órgãos ambientais competentes possam exigir a investigação de áreas com atividades não listadas.</p></div></li>
+<li class="gac-item"><span class="gac-num" aria-hidden="true">13</span><div><h3>Regras de transição</h3><p>prazo de 12 meses para a adequação das etapas futuras dos processos de gerenciamento em andamento aos procedimentos da nova resolução.</p></div></li>
+</ol>
+<div class="gac-quant">
+<h3>Valores orientadores em números</h3>
+<div class="gac-metrics" aria-label="Comparação do número de entradas de substâncias e grupos químicos">
+<div class="gac-metric"><span>CONAMA 420/2009</span><b>80</b><small>Entradas</small></div>
+<div class="gac-metric"><span>Revisão</span><b>123</b><small>Entradas</small></div>
+<div class="gac-metric"><span>Ampliação da lista</span><b>~54%</b><small>Em relação a 2009</small></div>
+</div>
+<p id="gac-resumo-numeros">Em relação aos valores orientadores, a lista passa de 80 para 123 entradas de substâncias e grupos químicos, uma ampliação de aproximadamente 54%. A comparação preliminar com a CONAMA 420/2009 indica que, entre os valores alterados, predominam os que se tornaram mais restritivos. Alguns casos chamam a atenção: os valores de investigação para solo industrial do etilbenzeno e do tricloroeteno passam de 95 para 1,4 mg/kg e de 22 para 0,2 mg/kg, respectivamente.</p>
+</div>
+<p class="note" id="gac-resumo-nota">Síntese baseada na minuta encaminhada ao Plenário e nas deliberações de 2 de dezembro de 2026. Os dados quantitativos são preliminares. A redação definitiva será confirmada na publicação oficial.</p>
+<p class="gac-attribution">Síntese: André Souza · 4 de dezembro de 2026.</p>
 </section>
 
 <section id="trajetoria">
@@ -216,6 +279,40 @@ footer{font-size:13px;color:var(--mut);padding:10px 4px}
 document.querySelectorAll('.filt button').forEach(function(b){b.addEventListener('click',function(){
 document.querySelectorAll('.filt button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');
 var f=b.getAttribute('data-f');document.querySelectorAll('#vt tbody tr').forEach(function(r){r.style.display=(f==='all'||r.getAttribute('data-k')===f)?'':'none'});});});
+</script>
+
+<script>
+(function(){
+  var chapter=document.getElementById('resumo-executivo');
+  if(!chapter)return;
+  var status=document.getElementById('gac-copy-status');
+  var url="https://andresouza-hub.github.io/CONAMA420_TextoBaseAprovado/revisao-conama-420-aprovacao-plenario.html#resumo-executivo";
+  function legacyCopy(value){
+    var area=document.createElement('textarea');area.value=value;area.setAttribute('readonly','');
+    area.style.cssText='position:fixed;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none';
+    document.body.appendChild(area);area.focus();area.select();area.setSelectionRange(0,area.value.length);
+    var ok=false;try{ok=document.execCommand('copy')}catch(e){}finally{area.remove()}
+    if(!ok)throw new Error('Não foi possível copiar automaticamente.');
+  }
+  async function copy(value,button,message){
+    try{
+      if(navigator.clipboard&&window.isSecureContext){try{await navigator.clipboard.writeText(value)}catch(e){legacyCopy(value)}}
+      else legacyCopy(value);
+      status.textContent=message;button.focus({preventScroll:true});
+    }catch(e){
+      status.textContent='Não foi possível copiar automaticamente. Selecione o texto ou o endereço abaixo para copiar.';
+      var area=document.createElement('textarea');area.value=value;area.readOnly=true;area.rows=5;area.style.cssText='width:100%;margin:8px 0;font:inherit';status.appendChild(area);area.focus();area.select();
+    }
+  }
+  function buildSummary(){
+    var topics=Array.from(chapter.querySelectorAll('.gac-item')).map(function(item,i){
+      return (i+1)+'. '+item.querySelector('h3').textContent+': '+item.querySelector('p').textContent;
+    });
+    return ["O que muda no GAC com a revisão da CONAMA 420?",'Comparação com a Resolução CONAMA 420/2009',document.getElementById('gac-resumo-intro').textContent].concat(topics,['Valores orientadores em números',document.getElementById('gac-resumo-numeros').textContent,document.getElementById('gac-resumo-nota').textContent,'Síntese: André Souza · 4 de dezembro de 2026.','Relatório completo e resumo executivo: '+url]).join('\n\n');
+  }
+  document.getElementById('gac-copy').addEventListener('click',function(){copy(buildSummary(),this,'Resumo completo copiado.');});
+  document.getElementById('gac-share').addEventListener('click',function(){copy(url,this,'Link direto para o resumo copiado.');});
+})();
 </script>
 </body>
 </html>
