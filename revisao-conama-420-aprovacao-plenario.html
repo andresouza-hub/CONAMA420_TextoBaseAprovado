@@ -97,14 +97,29 @@ nav a.gac-nav{padding-left:19px;border-left:2px solid #93b9ad;margin:2px 0 4px 8
 #resumo-executivo .gac-attribution{font-size:13px;color:var(--mut);margin-bottom:0}
 @media(max-width:600px){#resumo-executivo .gac-item{gap:10px;grid-template-columns:28px minmax(0,1fr)}#resumo-executivo .gac-num{width:28px;height:28px}#resumo-executivo .gac-actions button{flex:1 1 100%}#resumo-executivo .gac-metrics{gap:6px}#resumo-executivo .gac-metric{padding:9px 5px}#resumo-executivo .gac-metric span,#resumo-executivo .gac-metric small{font-size:11px}}
 @media print{#resumo-executivo .gac-actions,#resumo-executivo .gac-copy-status{display:none}#resumo-executivo .gac-item,#resumo-executivo .gac-quant{break-inside:avoid}}
+
+/* Navegação expansível do item 1 */
+nav .gac-nav-group{margin:0}
+nav .gac-nav-parent{display:flex;align-items:center;justify-content:space-between;gap:8px}
+nav .gac-nav-arrow{flex:0 0 15px;transition:transform .16s ease}
+nav .gac-nav-parent[aria-expanded="true"] .gac-nav-arrow{transform:rotate(90deg)}
+nav .gac-nav-children[hidden]{display:none!important}
+nav .gac-nav-children a{display:block}
+nav .gac-nav-parent:focus-visible,nav .gac-nav-children a:focus-visible{outline:2px solid #dcebe6;outline-offset:1px}
+@media(max-width:900px){nav .gac-nav-group{display:inline-block;vertical-align:top}nav .gac-nav-parent{display:inline-flex}nav .gac-nav-children:not([hidden]){display:block}}
+@media(prefers-reduced-motion:reduce){nav .gac-nav-arrow{transition:none}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <nav aria-label="Seções">
 <div class="brand">CONAMA 420 · 152ª RO</div>
-<a href="#resumo">1. Em resumo</a>
+<div class="gac-nav-group" id="gac-nav-group">
+<a href="#resumo" class="gac-nav-parent" id="gac-nav-parent" aria-expanded="false" aria-controls="gac-nav-children"><span>1. Em resumo</span><svg class="gac-nav-arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
+<div id="gac-nav-children" class="gac-nav-children" hidden>
 <a class="gac-nav" href="#resumo-executivo">1.1. O que muda no GAC?</a>
+</div>
+</div>
 <a href="#trajetoria">2. Trajetória</a>
 <a href="#pareceres">3. Os cinco pareceres</a>
 <a href="#votacoes">4. Votações no Plenário</a>
@@ -191,7 +206,7 @@ nav a.gac-nav{padding-left:19px;border-left:2px solid #93b9ad;margin:2px 0 4px 8
 </div>
 <p id="gac-resumo-numeros">Em relação aos valores orientadores, a lista passa de 80 para 123 entradas de substâncias e grupos químicos, uma ampliação de aproximadamente 54%. A comparação preliminar com a CONAMA 420/2009 indica que, entre os valores alterados, predominam os que se tornaram mais restritivos. Alguns casos chamam a atenção: os valores de investigação para solo industrial do etilbenzeno e do tricloroeteno passam de 95 para 1,4 mg/kg e de 22 para 0,2 mg/kg, respectivamente.</p>
 </div>
-<p class="note" id="gac-resumo-nota">Síntese baseada na minuta encaminhada ao Plenário e nas deliberações de 2 de dezembro de 2026. Os dados quantitativos são preliminares. A redação definitiva será confirmada na publicação oficial.</p>
+<p class="note" id="gac-resumo-nota">Síntese baseada na minuta encaminhada ao Plenário e nas deliberações de 2 de dezembro de 2026. Os dados quantitativos são preliminares e podem conter imprecisões. Após a publicação do texto definitivo, os dados serão reavaliados e eventuais imprecisões serão corrigidas.</p>
 <p class="gac-attribution">Síntese: André Souza · 4 de dezembro de 2026.</p>
 </section>
 
@@ -312,6 +327,42 @@ var f=b.getAttribute('data-f');document.querySelectorAll('#vt tbody tr').forEach
   }
   document.getElementById('gac-copy').addEventListener('click',function(){copy(buildSummary(),this,'Resumo completo copiado.');});
   document.getElementById('gac-share').addEventListener('click',function(){copy(url,this,'Link direto para o resumo copiado.');});
+})();
+</script>
+
+<script>
+(function(){
+  var parent=document.getElementById('gac-nav-parent');
+  var children=document.getElementById('gac-nav-children');
+  var chapter=document.getElementById('resumo-executivo');
+  if(!parent||!children||!chapter)return;
+  function setExpanded(open){
+    parent.setAttribute('aria-expanded',String(open));
+    children.hidden=!open;
+  }
+  parent.addEventListener('click',function(){
+    setExpanded(parent.getAttribute('aria-expanded')!=='true');
+  });
+  function openForHash(){
+    if(location.hash==='#resumo-executivo')setExpanded(true);
+  }
+  window.addEventListener('hashchange',openForHash);
+  openForHash();
+  var previouslyInView=false,scheduled=false;
+  function updateFromScroll(){
+    scheduled=false;
+    var rect=chapter.getBoundingClientRect();
+    var height=window.innerHeight||document.documentElement.clientHeight;
+    var inView=rect.top<height*0.75&&rect.bottom>height*0.2;
+    if(inView&&!previouslyInView)setExpanded(true);
+    previouslyInView=inView;
+  }
+  function scheduleUpdate(){
+    if(!scheduled){scheduled=true;window.requestAnimationFrame(updateFromScroll);}
+  }
+  window.addEventListener('scroll',scheduleUpdate,{passive:true});
+  window.addEventListener('resize',scheduleUpdate);
+  scheduleUpdate();
 })();
 </script>
 </body>
